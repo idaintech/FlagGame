@@ -20,14 +20,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var questions: List<Question>
     private lateinit var optionsTv: List<TextView>
 
-    fun Int.jupSanba(): Boolean{
-        return this % 2 == 0
-    } //extension
-
+    companion object {
+        val SCORE = "score"
+        val MESSAGE = "message"
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         
 
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -35,7 +36,6 @@ class MainActivity : AppCompatActivity() {
 
         questions = questionsGenerator()
 
-        12.jupSanba()
 
         binding.apply {
             optionsTv = listOf(
@@ -70,12 +70,20 @@ class MainActivity : AppCompatActivity() {
         if(saylanganJuwap == soraw.country){
             score++
         }
-        questionIndex++
-        sorawlardiKorsetiw()
+        if(questionIndex < 4){
+            questionIndex++
+            sorawlardiKorsetiw()
+        } else {
+            val intent = Intent(this,
+                MainActivity2::class.java)
+            intent.putExtra(SCORE, score)
+            intent.putExtra(MESSAGE, "Salem")
+            startActivity(intent)
+            finish()
+        }
 
-        /*val intent = Intent(this,
-            SecondActivty::class.java)
-        startActivity(intent)*/
+
+
     }
 
 
